@@ -14,6 +14,7 @@ import NeighbourhoodChips from '@/components/NeighbourhoodChips';
 import PhotoBreak from '@/components/PhotoBreak';
 import LocalSnapshot from '@/components/LocalSnapshot';
 import AreaFAQ from '@/components/AreaFAQ';
+import AreaGuide from '@/components/AreaGuide';
 import InlineCallStrip from '@/components/InlineCallStrip';
 import { areaImage } from '@/data/area-images';
 
@@ -151,6 +152,8 @@ export default async function AreaPage({ params }: Props) {
               </div>
 
               <NeighbourhoodChips slug={slug} areaName={area.name} />
+
+              <AreaGuide slug={slug} />
 
               {topServices.length > 0 && (
                 <div className="animate-on-scroll">

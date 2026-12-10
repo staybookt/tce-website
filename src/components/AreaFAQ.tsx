@@ -1,5 +1,6 @@
 import { areaNeighbourhoods } from '@/data/area-neighbourhoods';
 import { areaCharacter } from '@/data/area-character';
+import { areaGuides } from '@/data/area-guides';
 
 interface Props {
   slug: string;
@@ -49,6 +50,9 @@ export default function AreaFAQ({ slug, areaName, region, topServices }: Props) 
         : `We cover the entire ${areaName} area in ${region}. If your specific street is outside the main neighbourhoods, give us a call — most cases the answer is yes.`,
     },
   ];
+  // Town-specific questions for the areas with a guide (see data/area-guides.ts).
+  const extra = areaGuides[slug]?.faqs ?? [];
+  faqs.splice(1, 0, ...extra);
 
   return (
     <section className="py-14 md:py-20 bg-white">
